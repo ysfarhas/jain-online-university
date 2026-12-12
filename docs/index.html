@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation | JAIN Online University Stage 1 Architecture</title>
+  <meta name="description" content="System documentation, folder-wise routing logic, component specifications, and developer guide for JAIN Online University.">
+  <link rel="icon" type="image/x-icon" href="../src/assets/images/icons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../src/assets/images/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../src/assets/images/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../src/assets/images/icons/apple-touch-icon.png">
+  <!-- One common stylesheet for every page -->
+  <link rel="stylesheet" href="../src/css/style.css">
+  <style>
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      margin-bottom: 4rem;
+    }
+    .docs-sidebar {
+      position: sticky;
+      top: 100px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .docs-sidebar h4 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .docs-nav {
+      list-style: none;
+    }
+    .docs-nav li {
+      margin-bottom: 0.5rem;
+    }
+    .docs-nav a {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: block;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    .docs-nav a:hover {
+      background: var(--bg-surface-secondary);
+      color: var(--brand-accent);
+      transform: translateX(4px);
+    }
+    .docs-article {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 3rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .docs-article h1, .docs-article h2, .docs-article h3 {
+      color: var(--text-main);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .docs-article h1 { font-size: 2.2rem; margin-top: 0; }
+    .docs-article h2 { font-size: 1.6rem; border-bottom: 2px solid var(--border-light); padding-bottom: 0.5rem; }
+    .docs-article h3 { font-size: 1.25rem; }
+    .docs-article p { margin-bottom: 1.2rem; color: var(--text-muted); font-size: 1.05rem; }
+    .docs-article ul, .docs-article ol { margin-bottom: 1.5rem; padding-left: 1.5rem; color: var(--text-muted); }
+    .docs-article li { margin-bottom: 0.5rem; }
+    .docs-article pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      border: 1px solid #334155;
+    }
+    .docs-article code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: var(--bg-surface-secondary);
+      color: var(--brand-accent);
+      padding: 0.2rem 0.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9em;
+    }
+    .docs-article pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .badge-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 992px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .docs-sidebar { display: none; }
+      .docs-article { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top announcement bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      <div>
+        <span class="announcement-tag">★ ARCHITECTURAL DOCS</span>
+        JAIN Online University Stage 1 Front-End Architecture
+      </div>
+      <div class="announcement-links">
+        <a href="../src/app/index.html">← Back to Portal</a>
+        <a href="README.md" download>📥 Download Raw README.md</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header with the logo and main navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../src/app/index.html" class="brand-logo" aria-label="JAIN Online University Home">
+        <img src="../src/assets/images/logos/Jain-online_logo.png" alt="JAIN Online University Official Logo">
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../src/app/index.html" class="nav-link">Home</a></li>
+          <li><a href="../src/app/about/index.html" class="nav-link">About</a></li>
+          <li><a href="../src/app/about-me/index.html" class="nav-link">About Me</a></li>
+          <li><a href="../src/app/events/index.html" class="nav-link">Events</a></li>
+          <li><a href="../src/app/gallery/index.html" class="nav-link">Gallery</a></li>
+          <li><a href="../src/app/contact/index.html" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link active">Docs</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dark/light mode button, handled in main.js -->
+        <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button>
+        <a href="../src/app/contact/index.html" class="btn btn-accent">Apply / Join</a>
+        <!-- Menu button, shown only on small screens -->
+        <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page title area -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../src/app/index.html">Home</a> &gt; <span>Documentation</span>
+      </div>
+      <h1 class="page-hero-title">System Architecture &amp; Developer Guide</h1>
+      <p class="page-hero-desc">
+        Complete reference for the folder-wise routing structure, components library, official asset pipeline, and responsive UI system.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="docs-layout">
+
+      <aside class="docs-sidebar">
+        <h4>Navigation</h4>
+        <ul class="docs-nav">
+          <li><a href="#overview">1. Architectural Overview</a></li>
+          <li><a href="#routing-logic">2. Folder-Wise Routing Logic</a></li>
+          <li><a href="#directory-structure">3. Directory Structure</a></li>
+          <li><a href="#components">4. Modular Components</a></li>
+          <li><a href="#assets">5. Branding &amp; Asset Pipeline</a></li>
+          <li><a href="#design-system">6. UI/UX Design System</a></li>
+          <li><a href="#running-locally">7. Getting Started</a></li>
+          <li><a href="#license">8. License &amp; Attribution</a></li>
+        </ul>
+
+        <div style="margin-top: 2rem; border-top: 1px solid var(--border-light); padding-top: 1.5rem;">
+          <h4 style="margin-bottom: 0.5rem;">Portal Pages</h4>
+          <ul class="docs-nav">
+            <li><a href="../src/app/index.html">🏠 Home Portal</a></li>
+            <li><a href="../src/app/about/index.html">🏛️ About University</a></li>
+            <li><a href="../src/app/events/index.html">📅 Events &amp; Dates</a></li>
+            <li><a href="../src/app/gallery/index.html">🖼️ Media Gallery</a></li>
+            <li><a href="../src/app/contact/index.html">✉️ Contact &amp; Join</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="badge-bar">
+          <span class="badge badge-gold">★ NAAC A++ (CGPA 3.71)</span>
+          <span class="badge badge-blue">✓ UGC-DEB Entitled</span>
+          <span class="badge badge-green">✦ NIRF Ranked Top 65</span>
+          <span class="badge badge-blue">MIT License</span>
+        </div>
+
+        <section id="overview">
+          <h1>🎓 JAIN Online University — Front-End Web Architecture (Stage 1)</h1>
+          <p>
+            An institutional, responsive front-end skeleton and UI system created for <strong>JAIN (Deemed-to-be University)</strong>, Bangalore, focusing on <strong>JAIN Online</strong> events, annual convocations, entrepreneurship fests, hackathons, academic milestones, and admission inquiries.
+          </p>
+          <p>
+            <strong>Key Institutional Metrics:</strong>
+          </p>
+          <ul>
+            <li><strong>Parent Institution:</strong> JAIN (Deemed-to-be University), Bangalore, founded in 1990 by visionary educationist <strong>Dr. Chenraj Roychand</strong> (originally Sri Bhagawan Mahaveer Jain College - SBMJC).</li>
+            <li><strong>Accreditation:</strong> Highest <strong>NAAC 'A++' Grade</strong> with a <strong>3.71 CGPA</strong> out of 4.0.</li>
+            <li><strong>Statutory Entitlement:</strong> UGC-DEB recognized online undergraduate and postgraduate degrees (Online MBA, MCA, BBA, B.Com).</li>
+            <li><strong>Global Community:</strong> Empowering <strong>50,000+ global learners</strong> across 50+ countries.</li>
+          </ul>
+        </section>
+
+        <section id="routing-logic">
+          <h2>2. Folder-Wise Routing Logic (Avoiding <code>/home.html</code>)</h2>
+          <p>
+            Traditional static websites frequently save files with flat names such as <code>home.html</code>, <code>about.html</code>, and <code>contact.html</code>. In production environments, this results in clumsy URLs like <code>example.com/home.html</code>.
+          </p>
+          <p>
+            To eliminate this issue, this project implements <strong>folder-wise directory indexing</strong>:
+          </p>
+
+          <!-- Important dates table - stacks into cards on phones -->
+          <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="dates-table">
+              <thead>
+                <tr>
+                  <th>Route Endpoint</th>
+                  <th>Physical File Location</th>
+                  <th>Architectural Advantage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/</code> or <code>/app/</code></td>
+                  <td><code>src/app/index.html</code></td>
+                  <td>Opens clean homepage without displaying <code>/home.html</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>/about/</code></td>
+                  <td><code>src/app/about/index.html</code></td>
+                  <td>Clean semantic folder URL without raw <code>.html</code> extension.</td>
+                </tr>
+                <tr>
+                  <td><code>/events/</code></td>
+                  <td><code>src/app/events/index.html</code></td>
+                  <td>Canonical endpoint for fests, summits, and academic timetable.</td>
+                </tr>
+                <tr>
+                  <td><code>/gallery/</code></td>
+                  <td><code>src/app/gallery/index.html</code></td>
+                  <td>Clean media gallery directory index.</td>
+                </tr>
+                <tr>
+                  <td><code>/contact/</code></td>
+                  <td><code>src/app/contact/index.html</code></td>
+                  <td>Clean registration and admission helpline endpoint.</td>
+                </tr>
+                <tr>
+                  <td><code>/docs/</code></td>
+                  <td><code>docs/index.html</code></td>
+                  <td>In-browser documentation reader viewing this guide.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>Cross-Environment Reliability:</strong> All intra-site links use relative directory paths (e.g. <code>../events/index.html</code>). The site works immediately whether opened directly from the filesystem (<code>file:///</code>) or deployed to an HTTP server (Nginx, Apache, Cloudflare Pages, Vercel, Netlify).
+          </p>
+        </section>
+
+        <section id="directory-structure">
+          <h2>3. Complete Project Directory Structure</h2>
+          <pre><code>Farhas/
+├── index.html                           # Root portal redirect to src/app/index.html
+├── favicon.ico                          # Multi-resolution browser favicon (16x16, 32x32, 48x48)
+├── favicon.png                          # High-res 256x256 PNG favicon
+├── apple-touch-icon.png                 # Apple Touch Icon (180x180)
+├── README.md                            # Comprehensive system documentation
+├── LICENSE                              # MIT License
+├── Jain_Online_University_Stage1.zip    # Complete Stage 1 submission package
+│
+├── docs/                                # Interactive Documentation Portal
+│   ├── index.html                       # In-browser reader for README.md
+│   └── README.md                        # Synced documentation copy
+│
+└── src/                                 # Main Source Directory
+    ├── app/                             # Application Pages
+    │   ├── index.html                   # Home Portal (Carousel, stats, flagship events, dates)
+    │   ├── about/
+    │   │   └── index.html               # About JAIN University &amp; Milestones timeline
+    │   ├── events/
+    │   │   └── index.html               # Flagship Summits, Hackathons &amp; Official Dates
+    │   ├── gallery/
+    │   │   └── index.html               # Life at JAIN photo gallery &amp; lightbox modal
+    │   ├── contact/
+    │   │   └── index.html               # Registration &amp; Admission Inquiry Form
+    │   │
+    │   └── components/                  # Modular Component Templates
+    │       ├── navbar.html              # Sticky navigation &amp; announcement bar component
+    │       ├── footer.html              # 4-column global footer component
+    │       ├── buttons.html             # Button styles, badges &amp; switcher component
+    │       ├── carousel.html            # Hero carousel component specification
+    │       └── card.html                # Reusable event, milestone &amp; stat card templates
+    │
+    ├── css/
+    │   └── style.css                    # Unified CSS (CSS variables, responsive grid, animations)
+    │
+    ├── js/
+    │   └── main.js                      # Core JavaScript (Theme switch, carousel, lightbox, validation)
+    │
+    └── assets/                          # Static Media Pipeline
+        └── images/                      # All PNG imagery &amp; official logos (zero SVGs used)
+            ├── favicon.ico              # Standard multi-resolution favicon
+            ├── favicon.png              # High-resolution favicon
+            ├── favicon-32x32.png        # 32x32 standard browser tab icon
+            ├── favicon-16x16.png        # 16x16 standard browser tab icon
+            ├── apple-touch-icon.png     # iOS touch icon
+            ├── Jain-online_logo.png     # Official JAIN Online logo (from CloudFront CDN)
+            ├── campus.png               # JAIN Global Campus Bengaluru
+            ├── founder.png              # Chancellor Dr. Chenraj Roychand
+            ├── hero-slide1.png          # Convocation 2026 banner (1200x500)
+            ├── hero-slide2.png          # JEFW Startup Festival banner (1200x500)
+            ├── hero-slide3.png          # TechSynapse Hackathon banner (1200x500)
+            ├── event-*.png              # High-res event cards
+            └── gallery-*.png            # High-res photo gallery cards</code></pre>
+        </section>
+
+        <section id="components">
+          <h2>4. Modular Component Architecture (<code>components/</code>)</h2>
+          <p>
+            Reusable components are maintained inside <code>src/app/components/</code>:
+          </p>
+          <ul>
+            <li><strong><code>navbar.html</code></strong>: Contains the announcement bar, university branding logo, navigation links, theme switcher, and mobile hamburger trigger.</li>
+            <li><strong><code>footer.html</code></strong>: Multi-column footer with statutory disclosures, program pathways, Bengaluru campus headquarters address, and newsletter subscription form.</li>
+            <li><strong><code>buttons.html</code></strong>: Reference specifications for <code>.btn-primary</code>, <code>.btn-accent</code>, <code>.btn-outline</code>, category filter buttons, and status pills.</li>
+            <li><strong><code>carousel.html</code></strong>: 3-slide auto-sliding hero slider with navigation arrows and indicator dots.</li>
+            <li><strong><code>card.html</code></strong>: Reusable card patterns for events, institutional stats, and timeline nodes.</li>
+          </ul>
+        </section>
+
+        <section id="assets">
+          <h2>5. Official Branding &amp; Asset Pipeline</h2>
+          <p>
+            <strong>Official Real Logo:</strong> Downloaded directly from JAIN Online's official CDN:
+            <code>https://d9jmtjs5r4cgq.cloudfront.net/partner_organisation/1/olympus_logo/Jain-online_logo.png</code>. Stored locally as <code>src/assets/images/logos/Jain-online_logo.png</code>.
+          </p>
+          <p>
+            <strong>Zero SVG Dependency:</strong> All visual assets have been standardized to high-resolution PNG format, ensuring complete compatibility with offline viewing and retina displays.
+          </p>
+        </section>
+
+        <section id="design-system">
+          <h2>6. UI/UX Design System &amp; Interactive Features</h2>
+          <ul>
+            <li><strong>🌓 Light / Dark Theme:</strong> Toggleable via the 🌙/☀️ button on the navigation bar, persisting user selection via <code>localStorage</code> with fallback to system preferences.</li>
+            <li><strong>🎠 Hero Carousel:</strong> 3 featured slides with 5-second auto-rotation, pause-on-hover, prev/next controls, and indicator dots.</li>
+            <li><strong>🏆 Milestones Timeline:</strong> Alternating milestone cards on the About page tracing university history from 1990 to 2026.</li>
+            <li><strong>📅 Important Dates Calendar:</strong> Complete timetable with status badges for admissions, examinations, and convocation.</li>
+            <li><strong>🖼️ Lightbox Gallery:</strong> Category filter tabs and modal lightbox displaying full-size photographs and event summaries.</li>
+            <li><strong>📝 Contact / Join Form:</strong> Client-side validation for required fields, email regex verification, and dynamic confirmation banner with URL query parameter pre-selection (e.g. <code>?event=jefw</code>).</li>
+          </ul>
+        </section>
+
+        <section id="running-locally">
+          <h2>7. Getting Started &amp; Running Locally</h2>
+          <p>
+            <strong>Method 1: Direct File Opening (No Server Required)</strong><br>
+            Double-click <code>src/app/index.html</code> to open the portal in any browser.
+          </p>
+          <p>
+            <strong>Method 2: Local Python Server</strong>
+          </p>
+          <pre><code># Run from the project root folder (Farhas)
+python -m http.server 8000</code></pre>
+          <p>Then visit <code>http://localhost:8000/src/app/</code> or <code>http://localhost:8000/docs/</code>.</p>
+        </section>
+
+        <section id="license">
+          <h2>8. License &amp; Disclosures</h2>
+          <p>
+            This project is open-source software licensed under the <strong>MIT License</strong>. See the <a href="../LICENSE">LICENSE</a> file for the complete terms.
+          </p>
+          <div style="background: var(--bg-surface-secondary); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); margin-top: 1.5rem;">
+            <strong>University Notice:</strong> JAIN (Deemed-to-be University) is accredited with NAAC 'A++' Grade (CGPA 3.71) and entitled by UGC-DEB. All rights reserved.
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer, kept the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border: none; padding: 2rem 0;">
+      <div>
+        © 2026 JAIN (Deemed-to-be University). Stage 1 Documentation.
+      </div>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="../src/app/index.html">Portal Home</a>
+        <a href="README.md" download>Raw README.md</a>
+        <a href="../LICENSE">MIT License</a>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.25rem; margin-top: 1.5rem; font-size: 0.9rem;">
+        <p class="footer-desc" style="margin-bottom: 0.35rem;">Built by <strong>Farhas YS</strong> — MCA Semester III, JAIN Online University · Data Analyst 1 at bswift, Life Benefits team, Bengaluru</p>
+        <p class="footer-desc" style="margin-bottom: 0.35rem;">Email: <a href="mailto:ysfarhas@gmail.com">ysfarhas@gmail.com</a> · Phone: <a href="tel:+918951345782">+91 8951345782</a> · <a href="https://www.linkedin.com/in/farhas-ys/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://ysfarhas.github.io/farhas-ys-portfolio/" target="_blank" rel="noopener">Portfolio</a> · <a href="../src/app/about-me/index.html">About Me</a></p>
+        <p class="footer-desc" style="margin-bottom: 0;">Student project — not the official JAIN Online website.</p>
+      </div>
+  </footer>
+
+  <!-- Common JavaScript for the theme, menu and other interactions -->
+  <script src="../src/js/main.js"></script>
+</body>
+</html>
